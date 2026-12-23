@@ -276,7 +276,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:100vh;height:
 </style>
 <style>
 .nav{grid-template-columns:minmax(0,1fr)}
-@media (max-width:480px){.nav button{min-width:0;padding:0 54px 0 8px;font-size:clamp(15px,4.6vw,20px);white-space:nowrap}.nav .ic{right:12px}}
+@media (max-width:480px){.nav button{min-width:0;padding:0 54px 0 8px;font-size:clamp(15px,4.6vw,20px);white-space:nowrap}.nav .ic{right:12px}.nav button.on::before{right:0}}
 </style>
 <style>
 .igc{margin:6px 8px 20px;text-align:center;font-size:14px;line-height:2;color:var(--mut)}
@@ -649,13 +649,13 @@ function renderRem(){
 var rl=st.rlog=Array.isArray(st.rlog)?st.rlog:[];
 var hd=hday(n),hdT=hday(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)),wd=hd>=13&&hd<=15;
  function B(key,body){key=key+dk();var m=body.match(/<p>.*?<\/p>/g);if(m&&!rl.some(function(e){return e.k===key})){rl.unshift({k:key,d:Date.now(),t:m.join(' ').replace(/<[^>]+>/g,'')});if(rl.length>40)rl.length=40;save()}return k[key]?'':'<div class="rm" data-k="'+key+'">'+body+'</div>'}
-var bef=n<t.mgb,tw=hdT>=13&&hdT<=15,tm=(d===0||d===3)?(d===0?'الاثنين':'الخميس'):'',P=[],CB='';
+var bef=n<t.mgb,tw=hdT>=13&&hdT<=15,tm=(d===0||d===3)?(d===0?'الاثنين':'الخميس'):'',dn=d===1?'الاثنين':(d===4?'الخميس':''),P=[],CB='';
 if(bef&&(d===1||d===4)&&!wd){P.push('<b class="td">اليوم '+(d===1?'الاثنين':'الخميس')+'</b> من أيام النافلة، '+(f?'لا تنسَيْ الصيام إن استطعتِ.':'لا تنسَ الصيام إن استطعت.'));CB='<label><input type="checkbox" id="sw"'+(st.sawm?' checked':'')+'> نويت الصيام اليوم بإذن الله</label>'}
-if(bef&&wd){P.push('<b class="td">اليوم '+nf(hd)+' من الشهر الهجري</b> من الأيام البيض، '+(f?'لا تنسَيْ صيامها إن استطعتِ، فهي ثلاثة أيام من كل شهر.':'لا تنسَ صيامها إن استطعت، فهي ثلاثة أيام من كل شهر.'));CB='<label><input type="checkbox" id="wbf"'+(st.sawb===dk()?' checked':'')+'> نويت صيام الأيام البيض اليوم بإذن الله</label>'}
+if(bef&&wd){P.push('<b class="td">اليوم '+(dn?dn+'، ':'')+nf(hd)+' من الشهر الهجري</b> من الأيام البيض'+(dn?' ومن أيام النافلة':'')+'، '+(f?'لا تنسَيْ صيامها إن استطعتِ، فهي ثلاثة أيام من كل شهر.':'لا تنسَ صيامها إن استطعت، فهي ثلاثة أيام من كل شهر.'));CB='<label><input type="checkbox" id="wbf"'+(st.sawb===dk()?' checked':'')+'> نويت صيام الأيام البيض اليوم بإذن الله</label>'}
 if(hd===11){var wa=new Date(n.getFullYear(),n.getMonth(),n.getDate()+2),wz=new Date(n.getFullYear(),n.getMonth(),n.getDate()+4),wdn='',wmn='';
  try{wdn=new Intl.DateTimeFormat('ar-SA',{weekday:'long'});wmn=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long'}).format(wa)}catch(z){}
  P.push('<b class="td">هالأسبوع تبدأ الأيام البيض</b> من '+(wdn?wdn.format(wa):'')+' '+nf(13)+' إلى '+(wdn?wdn.format(wz):'')+' '+nf(15)+' '+wmn+'، '+(f?'هيّئي نفسك للصيام.':'هيّئ نفسك للصيام.'))}
-if(tw)P.push('<b class="td">غداً '+nf(hdT)+' من الشهر الهجري</b> من الأيام البيض'+(bef?'، وصيامها خير وأجر. '+(f?'استعدّي له إن استطعتِ.':'استعدّ له إن استطعت.'):'. '+(f?'انوِي الصيام من الليلة إن استطعتِ.':'انوِ الصيام من الليلة إن استطعت.')));
+if(tw)P.push('<b class="td">غداً '+(tm?tm+'، ':'')+nf(hdT)+' من الشهر الهجري</b> من الأيام البيض'+(tm?' ومن أيام النافلة':'')+(bef?'، وصيامها خير وأجر. '+(f?'استعدّي له إن استطعتِ.':'استعدّ له إن استطعت.'):'. '+(f?'انوِي الصيام من الليلة إن استطعتِ.':'انوِ الصيام من الليلة إن استطعت.')));
 else if(tm)P.push('<b class="td">غداً '+tm+'</b> من أيام النافلة'+(bef?'، وصيامه خير وأجر، فقد كان النبي ﷺ يحب أن تُعرض أعماله وهو صائم. '+(f?'استعدّي له إن استطعتِ.':'استعدّ له إن استطعت.'):'. '+(f?'انوِي الصيام من الليلة إن استطعتِ.':'انوِ الصيام من الليلة إن استطعت.')));
 if(P.length)h+=B('fs',P.map(function(x){return '<p>'+x+'</p>'}).join('')+CB);
  if(d===5){askLoc();
