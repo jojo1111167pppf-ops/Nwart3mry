@@ -657,9 +657,14 @@ if(hd===11){var wa=new Date(n.getFullYear(),n.getMonth(),n.getDate()+2),wz=new D
  P.push('<b class="td">هالأسبوع تبدأ الأيام البيض</b> من '+(wdn?wdn.format(wa):'')+' '+nf(13)+' إلى '+(wdn?wdn.format(wz):'')+' '+nf(15)+' '+wmn+'، '+(f?'هيّئي نفسك للصيام.':'هيّئ نفسك للصيام.'))}
 if(tw)P.push('<b class="td">غداً '+(tm?tm+'، ':'')+nf(hdT)+' من الشهر الهجري</b> من الأيام البيض'+(tm?' ومن أيام النافلة':'')+(bef?'، وصيامها خير وأجر. '+(f?'استعدّي له إن استطعتِ.':'استعدّ له إن استطعت.'):'. '+(f?'انوِي الصيام من الليلة إن استطعتِ.':'انوِ الصيام من الليلة إن استطعت.')));
 else if(tm)P.push('<b class="td">غداً '+tm+'</b> من أيام النافلة'+(bef?'، وصيامه خير وأجر، فقد كان النبي ﷺ يحب أن تُعرض أعماله وهو صائم. '+(f?'استعدّي له إن استطعتِ.':'استعدّ له إن استطعت.'):'. '+(f?'انوِي الصيام من الليلة إن استطعتِ.':'انوِ الصيام من الليلة إن استطعت.')));
+var lk=null,td0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+[vis||{},hist||{}].forEach(function(o){for(var q in o){var a=q.split('-');if(a.length!==3)continue;var t0=new Date(+a[0],+a[1]-1,+a[2]).getTime();if(t0<td0&&(lk===null||t0>lk))lk=t0}});
+var ms=lk===null?0:Math.round((td0-lk)/864e5)-1;
+if(ms===1)h+=B('gp','<p><b class="td">الله الله بأذكارك</b> ليه ناسيه تقرين أذكارك امس ؟ تقطين مصلحتك بالزباله ؟</p>');
+else if(ms>=2)h+=B('gp','<p><b class="td">ايش هذا التسيب يانوارة ؟</b> أوف انشغال دقن دقن دقن وقولي بعدها أذكارك وبعدها انطلقي للحياة ودندني ماطلبتي شيء دردربرت ✌🏼✌🏼</p>');
 if(P.length)h+=B('fs',P.map(function(x){return '<p>'+x+'</p>'}).join('')+CB);
  if(d===5){askLoc();
-  h+=B('fr','<p>جمعة مباركة. أكثر من الصلاة على النبي ﷺ، ولا '+(f?'تنسَيْ':'تنسَ')+' قراءة سورة الكهف.</p><div class="row"><button class="cnt sm" id="fc" aria-label="صلاة على النبي">'+nf(fr.n)+'</button><span class="of">صلاة على النبي ﷺ</span><button class="und sm" id="fu2" type="button" aria-label="تراجع">'+UI+'</button></div><label><input type="checkbox" id="kh"'+(fr.k?' checked':'')+'> قرأت سورة الكهف</label>');
+  h+=B('fr','<p><b class="td">اليوم جمعة</b> أكثر من الصلاة على النبي ﷺ، ولا '+(f?'تنسَيْ':'تنسَ')+' قراءة سورة الكهف.</p><div class="row"><button class="cnt sm" id="fc" aria-label="صلاة على النبي">'+nf(fr.n)+'</button><span class="of">صلاة على النبي ﷺ</span><button class="und sm" id="fu2" type="button" aria-label="تراجع">'+UI+'</button></div><label><input type="checkbox" id="kh"'+(fr.k?' checked':'')+'> قرأت سورة الكهف</label>');
   if(n>=t.asr&&n<t.mgb)h+=B('du','<p>الآن من ساعات الإجابة يوم الجمعة، بين العصر وأذان المغرب. أكثر من الدعاء، و'+(f?'ادعي':'ادعُ')+' لنفسك ولمن تحب.</p>')}
   document.getElementById('rem').innerHTML=h;renderRlg()}
 function renderRlg(){var rl=st.rlog||[],e=document.getElementById('rlgl');e.innerHTML=(rl.length?rl.map(function(x){var d='';try{d=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'numeric'}).format(new Date(x.d))}catch(z){}return '<div class="ri"><small>'+d+'</small><p>'+x.t+'</p></div>'}).join(''):'<p class="of">ما فيه تنبيهات بعد</p>')+'<button class="lnk" id="rrs" type="button">إرجاع تنبيهات اليوم</button>'}
